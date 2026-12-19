@@ -77,6 +77,14 @@ static void draw_walls(SDL_Renderer *r, const Player *p){
     draw_slice(r, WIDTH / 2, depth);
 }
 
+static void draw_background(SDL_Renderer *r){
+    SDL_SetRenderDrawColor(r, 60, 82, 104, 255);
+    SDL_RenderClear(r);
+    SDL_Rect floor_rect = {0, HEIGHT / 2, WIDTH, HEIGHT / 2};
+    SDL_SetRenderDrawColor(r, 52, 47, 44, 255);
+    SDL_RenderFillRect(r, &floor_rect);
+}
+
 int main(void){
     SDL_SetMainReady();
 
@@ -122,6 +130,7 @@ int main(void){
         double dt = fmin(elapsed, 0.05);
         previous = now;
 
+        draw_background(r);
         draw_walls(r, &player);
         SDL_RenderPresent(r);
         SDL_Delay(16);
