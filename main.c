@@ -69,6 +69,14 @@ static void draw_slice(SDL_Renderer *r, int column, double depth){
     SDL_RenderDrawLine(r, column, top, column, bottom);
 }
 
+static void draw_walls(SDL_Renderer *r, const Player *p){
+    double forward_x = cos(p->angle);
+    double forward_y = sin(p->angle);
+
+    double depth = cast_ray(p, forward_x, forward_y);
+    draw_slice(r, WIDTH / 2, depth);
+}
+
 int main(void){
     SDL_SetMainReady();
 
