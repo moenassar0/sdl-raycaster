@@ -1,8 +1,34 @@
 #include <SDL2/SDL.h>
 #include <stdio.h>
 
-#define HEIGHT 800
-#define WIDTH 600
+int FOV = 90;
+
+enum { WIDTH = 800, HEIGHT = 600 };
+
+typedef struct {
+    double x, y;
+    double angle;
+} Player;
+
+enum { MAP_W = 8, MAP_H = 7 };
+
+static const char world[MAP_H][MAP_W + 1] = {
+    "########",
+    "#......#",
+    "#...#..#",
+    "#.....##",
+    "#..#...#",
+    "#......#",
+    "########"
+};
+
+static bool wall_at(int x, int y){
+    if (x < 0 || x >= MAP_W || y < 0 || y >= MAP_H){
+        return true;
+    }
+
+    return world[y][x] == '#';
+}
 
 int main(int argc, char *argv[])
 {
